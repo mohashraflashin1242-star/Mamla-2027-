@@ -56,7 +56,7 @@ export default function Home() {
 
       <section className="contact wrap" id="contact">
         <div><p className="eyebrow">LET'S TALK</p><h2>YOUR NEXT<br/><i>EVERYDAY PIECE.</i></h2></div>
-        <div className="contact-note"><p>For product questions and orders, get in touch with MAMLA.</p><span>PHONE / WHATSAPP NUMBER TO BE ADDED</span><span>CAIRO, EGYPT · EST. 2027</span></div>
+        <div className="contact-note"><p>For product questions and orders, get in touch with MAMLA.</p><a className="whatsapp-link" href="https://wa.me/201097118642" target="_blank" rel="noreferrer">WHATSAPP · +20 109 711 8642 ↗</a><span>CAIRO, EGYPT · EST. 2027</span></div>
       </section>
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
