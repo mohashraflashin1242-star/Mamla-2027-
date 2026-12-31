@@ -1,7 +1,10 @@
 const products = [
-  { name: "FORM OVERSIZED TEE", category: "ESSENTIALS", price: "EGP 890", tag: "NEW DROP", tone: "sand" },
-  { name: "STRUCTURE HOODIE", category: "STREET UNIFORM", price: "EGP 1,650", tag: "BESTSELLER", tone: "stone" },
-  { name: "DAILY RELAXED TROUSER", category: "BOTTOMS", price: "EGP 1,290", tag: "2027 EDITION", tone: "charcoal" },
+  { name: "CORE OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 790", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
+  { name: "SIGNATURE HEAVY HOODIE", category: "HOODIES", price: "EGP 1,590", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" },
+  { name: "RELAXED FIT TROUSERS", category: "PANTS", price: "EGP 1,190", tag: "2027 EDITION", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=85" },
+  { name: "EVERYDAY ZIP HOODIE", category: "HOODIES", price: "EGP 1,690", tag: "COMING SOON", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
+  { name: "MAMLA STUDIO TEE", category: "T-SHIRTS", price: "EGP 850", tag: "ESSENTIAL", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" },
+  { name: "WIDE LEG DAILY PANTS", category: "PANTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" },
 ];
 
 export default function Home() {
@@ -11,7 +14,7 @@ export default function Home() {
       <div className="announcement">MAMLA 2027 — THE NEW STANDARD OF EVERYDAY</div>
       <header className="nav wrap">
         <a className="logo" href="#">MAMLA<span>®</span></a>
-        <nav><a href="#collection">COLLECTION</a><a href="#story">OUR WORLD</a><a href="#films">FILMS</a></nav>
+        <nav><a href="#collection">COLLECTION</a><a href="#story">OUR WORLD</a><a href="#films">FILMS</a><a href="#contact">CONTACT</a></nav>
         <a className="bag" href="#collection">SHOP THE DROP <span>↗</span></a>
       </header>
 
@@ -33,14 +36,16 @@ export default function Home() {
       </section>
 
       <section className="collection wrap" id="collection">
-        <div className="section-head"><div><p className="eyebrow">THE FIRST RELEASE</p><h2>SELECTED PIECES</h2></div><span>01 — 03</span></div>
+        <div className="section-head"><div><p className="eyebrow">THE FIRST RELEASE</p><h2>THE COLLECTION</h2></div><span>01 — 06</span></div>
+        <div className="category-links"><a href="#hoodies">HOODIES</a><a href="#tees">T-SHIRTS</a><a href="#pants">PANTS</a></div>
         <div className="products">
-          {products.map((p) => <article className="product" key={p.name}>
-            <div className={`product-art ${p.tone}`}><span>{p.tag}</span><div className="art-mark">M.</div><small>PRODUCT IMAGE<br/>PLACEHOLDER</small></div>
+          {products.map((p, i) => <article className="product" key={p.name} id={i === 0 ? "tees" : i === 1 || i === 3 ? "hoodies" : i === 2 ? "pants" : undefined}>
+            <div className="product-art"><img src={p.image} alt={p.name} /><span>{p.tag}</span><div className="product-number">M / 0{i + 1}</div></div>
             <div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><strong>{p.price}</strong></div>
+            <a className="product-link" href="#contact">ENQUIRE ABOUT THIS PIECE ↗</a>
           </article>)}
         </div>
-        <p className="notice">Preview products only — replace names, prices, and images with your real inventory before accepting orders.</p>
+        <p className="notice">DEMO COLLECTION · Sample styles, photos, and prices for preview only. Actual stock and prices will be confirmed before launch.</p>
       </section>
 
       <section className="film" id="films">
@@ -49,7 +54,12 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="mailto:hello@mamla.example">CONTACT ↗</a></footer>
+      <section className="contact wrap" id="contact">
+        <div><p className="eyebrow">LET'S TALK</p><h2>YOUR NEXT<br/><i>EVERYDAY PIECE.</i></h2></div>
+        <div className="contact-note"><p>For product questions and orders, get in touch with MAMLA.</p><span>PHONE / WHATSAPP NUMBER TO BE ADDED</span><span>CAIRO, EGYPT · EST. 2027</span></div>
+      </section>
+
+      <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
     </main>
   );
 }
