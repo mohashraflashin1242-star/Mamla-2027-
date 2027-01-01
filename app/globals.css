@@ -148,6 +148,7 @@ main{position:relative;isolation:isolate}
 .product-art img[src^="/products/"]{animation:breathe 6s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.backdrop i,.backdrop b,.ticker>div,.product-art img{animation:none!important}.product:hover .product-art{transform:none}}
-/* Renders show the whole person, below the card badges. */
-.product-art:has(img[src^="/products/"]){background:#d5d1c8}
+/* Hanger shots fill the card. */
+.product-art:has(img[src^="/products/"]){background:#dddcd8}
 .product-art img[src^="/products/"]{object-fit:contain;object-position:center bottom;transform-origin:center bottom}
+.model-stage>img[src^="/products/"]{object-fit:contain;background:#dddcd8}
