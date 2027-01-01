@@ -58,7 +58,7 @@ function ProductCard({ p, index, onSelect }: { p: (typeof products)[number]; ind
 export default function Home() {
   const [selected, setSelected] = useState<(typeof products)[number] | null>(null);
   useEffect(() => {
-    const targets = document.querySelectorAll(".intro, .category-section, .collection, .campaign, .benefits, .film, .faq, .contact, .category-card, .product, .product-group");
+    const targets = document.querySelectorAll(".intro, .category-section, .campaign, .benefits, .film, .faq, .contact, .category-card, .product, .product-group");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) {
       targets.forEach((target) => target.classList.add("is-visible"));
