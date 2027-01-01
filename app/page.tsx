@@ -58,7 +58,7 @@ function ProductCard({ p, index, onSelect }: { p: (typeof products)[number]; ind
 export default function Home() {
   const [selected, setSelected] = useState<(typeof products)[number] | null>(null);
   useEffect(() => {
-    const targets = document.querySelectorAll(".intro, .category-section, .campaign, .benefits, .film, .faq, .contact, .category-card, .product, .product-group");
+    const targets = document.querySelectorAll(".intro, .featured-drop, .category-section, .campaign, .benefits, .film, .faq, .contact, .category-card, .product, .product-group");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) {
       targets.forEach((target) => target.classList.add("is-visible"));
@@ -96,6 +96,27 @@ export default function Home() {
           <a className="button light" href="#new-in">SHOP THE COLLECTION <span>↗</span></a>
         </div>
         <div className="hero-index">MAMLA · EGYPT</div>
+      </section>
+
+      <section className="featured-drop wrap" id="featured-drop">
+        <div className="featured-model">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90" alt="MAMLA streetwear model wearing a layered outfit" />
+          <span className="featured-model-tag">MAMLA / EDITORIAL 001</span>
+          <span className="featured-model-index">CAIRO · 2027</span>
+        </div>
+        <div className="featured-content">
+          <p className="eyebrow">THE NEW MAMLA EXPERIENCE</p>
+          <h2>BUILT FOR<br/><i>THE EVERYDAY.</i></h2>
+          <p className="featured-description">A closer look at the layers, the fits, and the pieces that move with your day. Discover the latest streetwear rotation.</p>
+          <div className="featured-colors"><span>AVAILABLE COLOUR STORIES</span><i className="featured-swatch swatch-dark" /><i className="featured-swatch swatch-stone" /><b>BLACK / STONE</b></div>
+          <a className="button dark" href="#new-in">EXPLORE THE COLLECTION <span>↗</span></a>
+          <div className="featured-picks">
+            {[products[3], products[18], products[21], products[6]].map((p, i) => <button type="button" className="featured-pick" key={p.name + i} onClick={() => { setSelected(p); setSize("M"); setColor("Black"); }}>
+              <img src={p.image} alt={p.name} />
+              <span><b>{p.name}</b><small>{p.price}</small></span><em>↗</em>
+            </button>)}
+          </div>
+        </div>
       </section>
 
       <section className="intro wrap" id="story">
