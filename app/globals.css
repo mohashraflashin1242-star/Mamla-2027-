@@ -71,3 +71,25 @@
 .model-stage.tone-beige>img{filter:sepia(.58) saturate(.62) brightness(1.04)}
 .model-stage.tone-navy>img{filter:grayscale(.45) sepia(.35) hue-rotate(175deg) saturate(1.5) brightness(.72)}
 @media(max-width:760px){.click-here{right:8px;top:8px;padding:7px 8px;font-size:7px}.model-stage-note{right:12px;top:12px}}
+
+
+/* MAMLA 2027 — editorial motion system */
+:root{scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#eeece6 0%,#e9e6de 48%,#eeece6 100%);background-size:180% 180%;animation:paperDrift 28s ease-in-out infinite alternate}
+@keyframes paperDrift{0%{background-position:0% 40%}100%{background-position:100% 60%}}
+.hero{background-size:cover;isolation:isolate}
+.hero-shade{background:linear-gradient(100deg,#111c 0%,#17171588 48%,#17171522 100%),radial-gradient(ellipse at 78% 28%,#d8cbb733,transparent 48%)}
+.hero:before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 72% 40%,#e6dfd033,transparent 36%),radial-gradient(ellipse at 35% 80%,#b9ad9a22,transparent 42%);filter:blur(18px);animation:ambientFlow 16s ease-in-out infinite alternate}
+@keyframes ambientFlow{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(3%,-2%,0) scale(1.12)}}
+.campaign{background-position:50% 50%;animation:campaignDrift 30s ease-in-out infinite alternate}
+@keyframes campaignDrift{0%{background-position:48% 45%}100%{background-position:55% 58%}}
+.scroll-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);animation:none!important}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.category-card.scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
+.category-card:nth-child(2){--reveal-delay:80ms}.category-card:nth-child(3){--reveal-delay:160ms}
+.product.scroll-reveal:nth-child(2){transition-delay:70ms}.product.scroll-reveal:nth-child(3){transition-delay:140ms}
+.product-art{background:linear-gradient(145deg,#d9d5cc,#c4beb3)}
+.product-art img{transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.product-clickable:hover .product-art img{transform:scale(1.055)}
+.model-stage>img{filter:none!important}
+@media(prefers-reduced-motion:reduce){body,.hero:before,.campaign{animation:none!important}.scroll-reveal{opacity:1!important;transform:none!important;transition:none!important}}
