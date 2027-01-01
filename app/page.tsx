@@ -1,5 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useState } from "react";
+import { COLORS, type ColorName, type GarmentKind } from "@/lib/garment";
+
+const ProductViewer = dynamic(() => import("@/components/ProductViewer"), { ssr: false, loading: () => <span className="viewer-loading">LOADING 3D…</span> });
 
 const products = [
   { name: "CAIRO OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 690", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
@@ -24,24 +28,63 @@ const products = [
   { name: "VINTAGE WASH HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,650", tag: "CAIRO STREET", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
   { name: "WIDE LEG DENIM", category: "PANTS", price: "EGP 1,550", tag: "RELAXED FIT", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85" },
   { name: "OVERSIZED ZIP JACKET", category: "JACKETS", price: "EGP 2,150", tag: "LIMITED EDITION", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=85" },
+  { name: "SIGNATURE PULLOVER HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,550", tag: "NEW DROP", image: "/products/signature-hoodie.webp", color: "Black" },
+  { name: "SANDSTONE HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,550", tag: "NEW COLOUR", image: "/products/sandstone-hoodie.webp", color: "Beige" },
+  { name: "NIGHT SHIFT ZIP HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,690", tag: "NEW DROP", image: "/products/night-zip-hoodie.webp", color: "Navy" },
+  { name: "CITY BOMBER JACKET", category: "JACKETS", price: "EGP 1,950", tag: "NEW DROP", image: "/products/city-bomber.webp", color: "Navy" },
+  { name: "CLOUD PUFFER JACKET", category: "JACKETS", price: "EGP 2,490", tag: "WINTER EDIT", image: "/products/cloud-puffer.webp", color: "Black" },
+  { name: "TRANSIT ZIP JACKET", category: "JACKETS", price: "EGP 2,050", tag: "NEW DROP", image: "/products/transit-jacket.webp", color: "Grey" },
 ];
+
+const kinds: Record<string, GarmentKind> = {
+  "CAIRO OVERSIZED TEE": "tee",
+  "ESSENTIAL COTTON TEE": "tee",
+  "MAMLA GRAPHIC TEE": "tee",
+  "HEAVYWEIGHT HOODIE": "hoodie",
+  "DAILY ZIP HOODIE": "zip-hoodie",
+  "RELAXED CREWNECK": "crewneck",
+  "CARGO STREET PANTS": "pants",
+  "RELAXED FIT TROUSERS": "pants",
+  "WIDE LEG DENIM": "pants",
+  "DAILY POLO SHIRT": "polo",
+  "LINEN BLEND SHIRT": "shirt",
+  "OVERSHIRT - SAND": "shirt",
+  "WEEKEND TRACK TOP": "zip-jacket",
+  "EVERYDAY JOGGERS": "joggers",
+  "LIGHTWEIGHT BOMBER": "bomber",
+  "DENIM JACKET": "denim",
+  "COTTON SHORTS": "shorts",
+  "SUMMER CAMP SHIRT": "shirt",
+  "OVERSIZED PUFFER JACKET": "puffer",
+  "VINTAGE WASH HOODIE": "hoodie",
+  "OVERSIZED ZIP JACKET": "zip-jacket",
+  "SIGNATURE PULLOVER HOODIE": "hoodie",
+  "SANDSTONE HOODIE": "hoodie",
+  "NIGHT SHIFT ZIP HOODIE": "zip-hoodie",
+  "CITY BOMBER JACKET": "bomber",
+  "CLOUD PUFFER JACKET": "puffer",
+  "TRANSIT ZIP JACKET": "zip-jacket",
+};
+
+type Product = (typeof products)[number];
+const defaultColor = (p: Product): ColorName => ("color" in p ? (p.color as ColorName) : "Black");
 
 const categories = [
   { title: "T-SHIRTS", count: "03 STYLES", href: "#t-shirts", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
-  { title: "HOODIES", count: "03 STYLES", href: "#hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
+  { title: "HOODIES", count: "06 STYLES", href: "#hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
   { title: "PANTS", count: "03 STYLES", href: "#pants", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85" },
   { title: "SHIRTS", count: "03 STYLES", href: "#shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" },
   { title: "SETS", count: "02 STYLES", href: "#sets", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" },
-  { title: "JACKETS", count: "04 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
+  { title: "JACKETS", count: "07 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
 ];
 
 const groups = [
   { id: "t-shirts", title: "T-SHIRTS", subtitle: "THE EVERYDAY ICON", items: products.slice(0, 3) },
-  { id: "hoodies", title: "HOODIES & SWEATSHIRTS", subtitle: "BUILT FOR THE LAYER", items: products.slice(3, 6) },
+  { id: "hoodies", title: "HOODIES & SWEATSHIRTS", subtitle: "BUILT FOR THE LAYER", items: [...products.slice(3, 6), ...products.slice(22, 25)] },
   { id: "pants", title: "PANTS", subtitle: "YOUR DAILY ROTATION", items: products.slice(6, 9) },
   { id: "shirts", title: "SHIRTS", subtitle: "FROM EASY TO ELEVATED", items: products.slice(9, 12) },
   { id: "sets", title: "SETS & JOGGERS", subtitle: "THE MATCHING EDIT", items: products.slice(12, 14) },
-  { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: products.slice(14, 16) },
+  { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: [...products.slice(14, 16), ...products.slice(25, 28)] },
   { id: "streetwear", title: "CAIRO STREETWEAR", subtitle: "OVERSIZED / WIDE FIT / EVERYDAY", items: products.slice(18, 22) },
   { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
 ];
@@ -76,7 +119,11 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
   const [size, setSize] = useState("M");
-  const [color, setColor] = useState("Black");
+  const [color, setColor] = useState<ColorName>("Black");
+  const [view, setView] = useState<"3d" | "photo">("3d");
+  const [no3d, setNo3d] = useState(false);
+  const unsupported = useCallback(() => setNo3d(true), []);
+  const open = (item: Product) => { setSelected(item); setSize("M"); setColor(defaultColor(item)); setView("3d"); };
   const channel = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL;
   return (
     <main>
@@ -111,7 +158,7 @@ export default function Home() {
           <div className="featured-colors"><span>AVAILABLE COLOUR STORIES</span><i className="featured-swatch swatch-dark" /><i className="featured-swatch swatch-stone" /><b>BLACK / STONE</b></div>
           <a className="button dark" href="#new-in">EXPLORE THE COLLECTION <span>↗</span></a>
           <div className="featured-picks">
-            {[products[3], products[18], products[21], products[6]].map((p, i) => <button type="button" className="featured-pick" key={p.name + i} onClick={() => { setSelected(p); setSize("M"); setColor("Black"); }}>
+            {[products[3], products[18], products[21], products[6]].map((p, i) => <button type="button" className="featured-pick" key={p.name + i} onClick={() => open(p)}>
               <img src={p.image} alt={p.name} />
               <span><b>{p.name}</b><small>{p.price}</small></span><em>↗</em>
             </button>)}
@@ -132,8 +179,8 @@ export default function Home() {
 
       <section className="collection wrap" id="new-in">
         <div className="section-head"><div><p className="eyebrow">THE LATEST ROTATION</p><h2>NEW IN / ALL COLLECTION</h2></div><span>{products.length} PIECES</span></div>
-        <div className="new-in-grid">{products.slice(0, 4).map((p, i) => <ProductCard p={p} index={i} key={p.name} onSelect={(item) => { setSelected(item); setSize("M"); setColor("Black"); }} />)}</div>
-        <div className="all-groups">{groups.map((g) => <section className="product-group" id={g.id} key={g.id}><div className="group-head"><div><p className="eyebrow">{g.subtitle}</p><h2>{g.title}</h2></div><a href="#contact">NEED HELP? ↗</a></div><div className="products">{g.items.map(p => <ProductCard p={p} index={products.indexOf(p)} key={p.name} onSelect={(item) => { setSelected(item); setSize("M"); setColor("Black"); }} />)}</div></section>)}</div>
+        <div className="new-in-grid">{products.slice(0, 4).map((p, i) => <ProductCard p={p} index={i} key={p.name} onSelect={open} />)}</div>
+        <div className="all-groups">{groups.map((g) => <section className="product-group" id={g.id} key={g.id}><div className="group-head"><div><p className="eyebrow">{g.subtitle}</p><h2>{g.title}</h2></div><a href="#contact">NEED HELP? ↗</a></div><div className="products">{g.items.map(p => <ProductCard p={p} index={products.indexOf(p)} key={p.name} onSelect={open} />)}</div></section>)}</div>
         <p className="notice">PREVIEW STORE · Product photos, availability, and prices are examples for the website preview. Final products and prices will be confirmed before launch.</p>
       </section>
 
@@ -149,7 +196,7 @@ export default function Home() {
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
 
-      {selected && <div className="product-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><div className={"model-stage tone-" + color.toLowerCase()}><img src={selected.image} alt={selected.name + " product preview"} style={{ filter: color === "Black" ? "grayscale(1) brightness(.48) contrast(1.12)" : color === "White" ? "grayscale(1) brightness(1.42) contrast(.78)" : color === "Grey" ? "grayscale(1) brightness(.82)" : color === "Beige" ? "sepia(.58) saturate(.62) brightness(1.04)" : "grayscale(.45) sepia(.35) hue-rotate(175deg) saturate(1.5) brightness(.72)" }} /><span className="model-stage-label">MAMLA / PRODUCT PREVIEW</span><span className="model-stage-color">{color.toUpperCase()} EDITION</span><span className="model-stage-note">PRODUCT IMAGE</span></div><div className="modal-details"><p className="eyebrow">MAMLA / PRODUCT DETAILS</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-label">CHOOSE SIZE</p><div className="choice-row">{["S","M","L","XL","XXL"].map(v => <button type="button" className={size===v?"choice active":"choice"} onClick={() => setSize(v)} key={v}>{v}</button>)}</div><p className="modal-label">CHOOSE COLOUR</p><div className="choice-row">{["Black","White","Grey","Beige","Navy"].map(v => <button type="button" className={color===v?"choice active":"choice"} aria-pressed={color===v} onClick={() => setColor(v)} key={v}><span className={"color-swatch swatch-" + v.toLowerCase()} />{v}</button>)}</div><a className="modal-order" href={"https://wa.me/201097118642?text=" + encodeURIComponent("Hello MAMLA, I want to order " + selected.name + " — Size: " + size + " — Colour: " + color + " — Price: " + selected.price)} target="_blank" rel="noreferrer">ORDER ON WHATSAPP ↗</a><small>Prices and stock are illustrative until the final collection is confirmed.</small></div></section></div>}
+      {selected && <div className="product-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><div className="model-stage">{view === "3d" && !no3d ? <ProductViewer kind={kinds[selected.name]} color={COLORS[color]} label={selected.name + " 3D model in " + color} onUnsupported={unsupported} /> : <img src={selected.image} alt={selected.name} />}<span className="model-stage-label">MAMLA / {view === "3d" && !no3d ? "3D PREVIEW · DRAG TO ROTATE" : "PRODUCT PHOTO"}</span>{view === "3d" && !no3d && <span className="model-stage-color">{color.toUpperCase()} EDITION</span>}{!no3d && <button type="button" className="view-toggle" onClick={() => setView(view === "3d" ? "photo" : "3d")}>{view === "3d" ? "PHOTO / صورة" : "3D / موديل"}</button>}</div><div className="modal-details"><p className="eyebrow">MAMLA / PRODUCT DETAILS</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-label">CHOOSE SIZE</p><div className="choice-row">{["S","M","L","XL","XXL"].map(v => <button type="button" className={size===v?"choice active":"choice"} onClick={() => setSize(v)} key={v}>{v}</button>)}</div><p className="modal-label">CHOOSE COLOUR</p><div className="choice-row">{(Object.keys(COLORS) as ColorName[]).map(v => <button type="button" className={color===v?"choice active":"choice"} aria-pressed={color===v} onClick={() => { setColor(v); setView("3d"); }} key={v}><span className={"color-swatch swatch-" + v.toLowerCase()} />{v}</button>)}</div><a className="modal-order" href={"https://wa.me/201097118642?text=" + encodeURIComponent("Hello MAMLA, I want to order " + selected.name + " — Size: " + size + " — Colour: " + color + " — Price: " + selected.price)} target="_blank" rel="noreferrer">ORDER ON WHATSAPP ↗</a><small>Prices and stock are illustrative until the final collection is confirmed.</small></div></section></div>}
       <a className="whatsapp-float" href="https://wa.me/201097118642?text=Hello%20MAMLA%2C%20I%27d%20like%20to%20ask%20about%20the%20collection." target="_blank" rel="noreferrer" aria-label="Chat with MAMLA on WhatsApp"><span className="whatsapp-dot">↗</span><span>CHAT WITH US</span></a>
     </main>
   );

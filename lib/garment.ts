@@ -1,0 +1,313 @@
+import * as THREE from "three";
+
+export type GarmentKind =
+  | "tee" | "polo" | "shirt" | "hoodie" | "zip-hoodie" | "crewneck"
+  | "bomber" | "denim" | "puffer" | "zip-jacket" | "pants" | "joggers" | "shorts";
+
+export const COLORS = {
+  Black: "#262624",
+  White: "#f1efe9",
+  Grey: "#8d8d8b",
+  Beige: "#c7b391",
+  Navy: "#223657",
+} as const;
+export type ColorName = keyof typeof COLORS;
+
+type V = [number, number, number];
+/** A cross-section: centre, half-width (x) and half-depth (z). */
+type Ring = { c: V; rx: number; rz: number };
+
+const SEG = 64;
+
+/** Smooth surface swept through a list of cross-sections. */
+function loft(rings: Ring[], material: THREE.Material, opts: { steps?: number; quilt?: number; folds?: number } = {}) {
+  const { steps = 48, quilt = 0, folds = 0.012 } = opts;
+  const centres = new THREE.CatmullRomCurve3(rings.map((r) => new THREE.Vector3(...r.c)), false, "centripetal");
+  const radii = new THREE.SplineCurve(rings.map((r) => new THREE.Vector2(r.rx, r.rz)));
+  const positions: number[] = [];
+  const indices: number[] = [];
+  const up = new THREE.Vector3(0, 0, 1);
+
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    // Both curves are parameterised by control-point index, so they stay in step.
+    const centre = centres.getPoint(t);
+    const radius = radii.getPoint(t);
+    const tangent = centres.getTangent(t).normalize();
+    const side = new THREE.Vector3().crossVectors(tangent, up).normalize();
+    if (side.x < 0) side.negate();
+    const front = new THREE.Vector3().crossVectors(side, tangent).normalize();
+    if (front.z < 0) front.negate();
+    const puff = quilt ? 1 + 0.09 * Math.pow(Math.abs(Math.sin(t * Math.PI * quilt)), 0.45) - 0.05 : 1;
+
+    for (let s = 0; s <= SEG; s++) {
+      const a = (s / SEG) * Math.PI * 2;
+      const wrinkle = 1 + folds * Math.sin(a * 5 + t * 11) * Math.sin(t * Math.PI * 3);
+      const k = puff * wrinkle;
+      // Slightly squared ellipse reads as cloth rather than a pipe.
+      const cos = Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 0.85);
+      const sin = Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 0.9);
+      const p = centre.clone()
+        .addScaledVector(side, cos * radius.x * k)
+        .addScaledVector(front, sin * radius.y * k);
+      positions.push(p.x, p.y, p.z);
+    }
+  }
+  for (let i = 0; i < steps; i++) {
+    for (let s = 0; s < SEG; s++) {
+      const a = i * (SEG + 1) + s;
+      const b = a + SEG + 1;
+      indices.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  return mesh;
+}
+
+function tube(points: V[], radius: number, material: THREE.Material) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, 48, radius, 10, false), material);
+}
+
+function ball(at: V, r: number, material: THREE.Material) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), material);
+  m.position.set(...at);
+  return m;
+}
+
+export function createMaterials(color: string) {
+  const cloth = new THREE.MeshStandardMaterial({ color, roughness: 0.92, side: THREE.DoubleSide });
+  const trim = new THREE.MeshStandardMaterial({ color, roughness: 1, side: THREE.DoubleSide });
+  const line = new THREE.MeshStandardMaterial({ color, roughness: 0.8 });
+  const metal = new THREE.MeshStandardMaterial({ color: "#b9b6ad", roughness: 0.35, metalness: 0.8 });
+  const form = new THREE.MeshStandardMaterial({ color: "#b49a80", roughness: 0.75 });
+  const base = new THREE.MeshStandardMaterial({ color: "#3a3936", roughness: 0.6 });
+  const under = new THREE.MeshStandardMaterial({ color: "#55534e", roughness: 0.95 });
+
+  /** Recolour the garment; trims stay a shade apart so seams remain readable. */
+  const paint = (target: THREE.Color) => {
+    cloth.color.copy(target);
+    const dark = target.getHSL({ h: 0, s: 0, l: 0 }).l < 0.3;
+    trim.color.copy(target).lerp(new THREE.Color(dark ? "#ffffff" : "#000000"), 0.07);
+    line.color.copy(target).lerp(new THREE.Color(dark ? "#ffffff" : "#000000"), 0.2);
+  };
+  paint(new THREE.Color(color));
+  return { cloth, trim, line, metal, form, base, under, paint };
+}
+type Mats = ReturnType<typeof createMaterials>;
+
+function mannequin(g: THREE.Group, m: Mats, lower: boolean) {
+  const foot = lower ? -1.75 : -1.55;
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.07, 64), m.base);
+  disc.position.y = foot - 0.06;
+  disc.receiveShadow = true;
+  g.add(disc);
+  if (lower) {
+    g.add(loft([
+      { c: [0, 0.86, 0], rx: 0.37, rz: 0.24 },
+      { c: [0, 1.15, 0], rx: 0.33, rz: 0.22 },
+      { c: [0, 1.4, 0], rx: 0.4, rz: 0.24 },
+      { c: [0, 1.52, 0], rx: 0.02, rz: 0.02 },
+    ], m.form, { folds: 0 }));
+    for (const s of [-1, 1]) g.add(tube([[s * 0.24, 0.1, 0], [s * 0.27, foot, 0]], 0.07, m.form));
+    return;
+  }
+  g.add(loft([
+    { c: [0, 1.18, 0], rx: 0.2, rz: 0.16 },
+    { c: [0, 1.32, 0], rx: 0.14, rz: 0.13 },
+    { c: [0, 1.55, 0.01], rx: 0.125, rz: 0.125 },
+    { c: [0, 1.62, 0.01], rx: 0.01, rz: 0.01 },
+  ], m.form, { folds: 0 }));
+  g.add(tube([[0, foot, 0], [0, -0.3, 0]], 0.045, m.base));
+}
+
+function upperBody(g: THREE.Group, m: Mats, kind: GarmentKind) {
+  const puffer = kind === "puffer";
+  const short = kind === "tee" || kind === "polo";
+  const hoodie = kind === "hoodie" || kind === "zip-hoodie";
+  const jacket = kind === "bomber" || kind === "denim" || kind === "zip-jacket" || puffer;
+  const ribbed = hoodie || kind === "crewneck" || kind === "bomber";
+  const bulk = puffer ? 1.14 : hoodie || jacket ? 1.06 : 1;
+  const hem = kind === "bomber" || kind === "denim" ? -0.18 : -0.34;
+
+  g.add(loft([
+    { c: [0, hem, 0], rx: 0.57 * bulk, rz: 0.31 * bulk },
+    { c: [0, 0.2, 0], rx: 0.53 * bulk, rz: 0.29 * bulk },
+    { c: [0, 0.65, 0], rx: 0.58 * bulk, rz: 0.33 * bulk },
+    { c: [0, 0.96, 0], rx: 0.63 * bulk, rz: 0.3 * bulk },
+    { c: [0, 1.15, 0], rx: 0.5 * bulk, rz: 0.24 * bulk },
+    { c: [0, 1.27, 0], rx: 0.2, rz: 0.17 },
+  ], m.cloth, { quilt: puffer ? 6 : 0, steps: puffer ? 96 : 48 }));
+
+  for (const s of [-1, 1]) {
+    const sleeve: Ring[] = short
+      ? [
+          { c: [s * 0.4, 1.0, 0], rx: 0.17, rz: 0.19 },
+          { c: [s * 0.66, 0.9, 0], rx: 0.18, rz: 0.17 },
+          { c: [s * 0.86, 0.52, 0.01], rx: 0.14, rz: 0.13 },
+        ]
+      : [
+          { c: [s * 0.4, 1.01, 0], rx: 0.17 * bulk, rz: 0.2 * bulk },
+          { c: [s * 0.68, 0.86, 0], rx: 0.18 * bulk, rz: 0.18 * bulk },
+          { c: [s * 0.85, 0.36, 0], rx: 0.15 * bulk, rz: 0.15 * bulk },
+          { c: [s * 0.94, -0.1, 0.03], rx: 0.13 * bulk, rz: 0.13 * bulk },
+          { c: [s * 0.97, -0.34, 0.05], rx: 0.085, rz: 0.085 },
+        ];
+    g.add(loft(sleeve, m.cloth, { quilt: puffer ? 5 : 0, steps: puffer ? 80 : 48, folds: 0.025 }));
+    if (!short && (ribbed || puffer)) {
+      g.add(loft([
+        { c: [s * 0.968, -0.32, 0.048], rx: 0.092, rz: 0.092 },
+        { c: [s * 0.985, -0.46, 0.06], rx: 0.084, rz: 0.084 },
+      ], m.trim, { steps: 8, folds: 0 }));
+    }
+  }
+
+  if (ribbed) {
+    g.add(loft([
+      { c: [0, hem - 0.13, 0], rx: 0.54 * bulk, rz: 0.295 * bulk },
+      { c: [0, hem + 0.01, 0], rx: 0.575 * bulk, rz: 0.315 * bulk },
+    ], m.trim, { steps: 6, folds: 0 }));
+  }
+
+  /** Depth of the cloth surface at (x, y), so seams and pockets sit on it from every angle. */
+  const on = (x: number, y: number, lift = 0.008): V => {
+    const ys = [-0.34, 0.2, 0.65, 0.96, 1.15, 1.27];
+    const xs = [0.57, 0.53, 0.58, 0.63, 0.5, 0.2].map((v, i) => (i === 5 ? v : v * bulk));
+    const zs = [0.31, 0.29, 0.33, 0.3, 0.24, 0.17].map((v, i) => (i === 5 ? v : v * bulk));
+    ys[0] = hem;
+    const cy = Math.min(Math.max(y, hem), 1.27);
+    const i = Math.max(1, ys.findIndex((v) => v >= cy));
+    const t = (cy - ys[i - 1]) / (ys[i] - ys[i - 1]);
+    const rx = THREE.MathUtils.lerp(xs[i - 1], xs[i], t);
+    const rz = THREE.MathUtils.lerp(zs[i - 1], zs[i], t);
+    const c = Math.min(Math.pow(Math.min(Math.abs(x) / rx, 1), 1 / 0.85), 1);
+    const puff = puffer ? 0.025 : 0;
+    return [x, y, rz * Math.pow(Math.sqrt(1 - c * c), 0.9) + lift + puff];
+  };
+  const z = on(0, 0.5, 0)[2];
+  // Neck finish.
+  if (hoodie) {
+    // Hood resting on the back, with its opening rolled round the neck.
+    g.add(loft([
+      { c: [0, 1.3, -0.12], rx: 0.25, rz: 0.1 },
+      { c: [0, 1.17, -0.27], rx: 0.37, rz: 0.17 },
+      { c: [0, 0.87, -0.35], rx: 0.3, rz: 0.12 },
+      { c: [0, 0.62, -0.34], rx: 0.02, rz: 0.02 },
+    ], m.cloth, { folds: 0.02 }));
+    g.add(tube([[0, 0.98, 0.3], [-0.2, 1.17, 0.22], [-0.27, 1.32, -0.02], [0, 1.4, -0.22], [0.27, 1.32, -0.02], [0.2, 1.17, 0.22], [0, 0.98, 0.3]], 0.062, m.trim));
+    for (const s of [-1, 1]) {
+      g.add(tube([[s * 0.07, 1.02, 0.33], on(s * 0.1, 0.78, 0.04), on(s * 0.11, 0.5, 0.035)], 0.012, m.line));
+      g.add(ball(on(s * 0.11, 0.48, 0.035), 0.022, m.metal));
+    }
+  } else if (kind === "polo" || kind === "shirt" || kind === "denim") {
+    for (const s of [-1, 1]) {
+      const shape = new THREE.Shape();
+      shape.moveTo(0, 0); shape.lineTo(s * 0.2, 0.07); shape.lineTo(s * 0.25, -0.14); shape.lineTo(s * 0.06, -0.09); shape.closePath();
+      const flap = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: false }), m.trim);
+      flap.position.set(s * 0.015, 1.23, 0.19);
+      flap.rotation.x = -0.38;
+      g.add(flap);
+    }
+    g.add(loft([{ c: [0, 1.22, 0], rx: 0.205, rz: 0.175 }, { c: [0, 1.33, 0], rx: 0.17, rz: 0.15 }], m.trim, { steps: 4, folds: 0 }));
+  } else {
+    const high = jacket ? 1.4 : 1.3;
+    g.add(loft([{ c: [0, 1.23, 0], rx: 0.215, rz: 0.185 }, { c: [0, high, 0], rx: 0.185, rz: 0.16 }], m.trim, { steps: 4, folds: 0 }));
+  }
+
+  // Closure down the front.
+  const bottom = ribbed ? hem - 0.1 : hem + 0.01;
+  const front: V[] = [bottom, 0.2, 0.65, 0.96, 1.15].map((y) => on(0, y, 0.01));
+  if (kind === "zip-hoodie" || kind === "zip-jacket" || kind === "bomber" || puffer) {
+    g.add(tube(front, 0.017, m.metal));
+    g.add(ball(on(0, 1.0, 0.025), 0.032, m.metal));
+  }
+  if (kind === "shirt" || kind === "denim" || kind === "polo") {
+    g.add(tube(kind === "polo" ? front.slice(3) : front, 0.022, m.trim));
+    const buttons = kind === "polo" ? [1.1, 0.98] : [1.02, 0.78, 0.52, 0.26, 0];
+    for (const y of buttons) g.add(ball(on(0, y, 0.03), 0.025, m.metal));
+  }
+
+  // Pockets.
+  const seam = (points: [number, number][], r = 0.012) => g.add(tube(points.map(([x, y]) => on(x, y)), r, m.line));
+  if (kind === "hoodie") {
+    seam([[-0.24, 0.3], [0, 0.31], [0.24, 0.3]]);
+    for (const s of [-1, 1]) seam([[s * 0.24, 0.3], [s * 0.31, 0.16], [s * 0.37, 0.02], [s * 0.38, -0.2]]);
+  } else if (hoodie || jacket) {
+    for (const s of [-1, 1]) seam([[s * 0.24, 0.28], [s * 0.29, 0.15], [s * 0.34, 0.02]], 0.015);
+  }
+  if (kind === "denim") {
+    for (const s of [-1, 1]) seam([[s * 0.13, 0.75], [s * 0.27, 0.755], [s * 0.4, 0.76]], 0.013);
+  }
+  if (kind === "tee" || kind === "crewneck") seam([[0.16, 0.74], [0.25, 0.74], [0.34, 0.74]]);
+}
+
+function lowerBody(g: THREE.Group, m: Mats, kind: GarmentKind) {
+  const shorts = kind === "shorts";
+  const joggers = kind === "joggers";
+  g.add(loft([
+    { c: [0, 0.48, 0], rx: 0.34, rz: 0.2 },
+    { c: [0, 0.68, 0], rx: 0.47, rz: 0.27 },
+    { c: [0, 1.0, 0], rx: 0.4, rz: 0.26 },
+    { c: [0, 1.1, 0], rx: 0.385, rz: 0.255 },
+  ], m.cloth));
+  g.add(loft([{ c: [0, 1.07, 0], rx: 0.4, rz: 0.268 }, { c: [0, 1.2, 0], rx: 0.385, rz: 0.258 }], m.trim, { steps: 4, folds: 0 }));
+
+  for (const s of [-1, 1]) {
+    const leg: Ring[] = shorts
+      ? [
+          { c: [s * 0.2, 0.72, 0], rx: 0.25, rz: 0.26 },
+          { c: [s * 0.25, 0.3, 0], rx: 0.23, rz: 0.23 },
+          { c: [s * 0.28, -0.12, 0], rx: 0.21, rz: 0.21 },
+        ]
+      : [
+          { c: [s * 0.2, 0.72, 0], rx: 0.25, rz: 0.26 },
+          { c: [s * 0.24, 0.15, 0], rx: 0.22, rz: 0.22 },
+          { c: [s * 0.27, -0.6, 0], rx: joggers ? 0.17 : 0.2, rz: joggers ? 0.17 : 0.19 },
+          { c: [s * 0.29, -1.45, 0], rx: joggers ? 0.1 : 0.185, rz: joggers ? 0.1 : 0.17 },
+        ];
+    g.add(loft(leg, m.cloth, { folds: 0.025 }));
+    if (joggers) g.add(loft([{ c: [s * 0.289, -1.43, 0], rx: 0.108, rz: 0.108 }, { c: [s * 0.292, -1.6, 0], rx: 0.098, rz: 0.098 }], m.trim, { steps: 4, folds: 0 }));
+    g.add(tube([[s * 0.17, 1.02, 0.25], [s * 0.34, 0.8, 0.22]], 0.012, m.line));
+    if (kind === "pants") g.add(tube([[s * 0.47, 0.28, 0.06], [s * 0.48, -0.05, 0.07]], 0.04, m.trim));
+  }
+  g.add(tube([[0, 1.1, 0.268], [0, 0.85, 0.275], [0, 0.6, 0.24]], 0.012, m.line));
+  if (joggers || shorts) {
+    for (const s of [-1, 1]) g.add(tube([[s * 0.03, 1.13, 0.27], [s * 0.07, 0.85, 0.3]], 0.012, m.line));
+  } else {
+    g.add(ball([0, 1.135, 0.265], 0.028, m.metal));
+  }
+}
+
+export function buildGarment(kind: GarmentKind, m: Mats) {
+  const group = new THREE.Group();
+  const lower = kind === "pants" || kind === "joggers" || kind === "shorts";
+  mannequin(group, m, lower);
+  if (lower) lowerBody(group, m, kind);
+  else upperBody(group, m, kind);
+  return group;
+}
+
+/** Scene, camera and lights shared by the live viewer and the catalogue renders. */
+export function createStudio() {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0.35, 7);
+  camera.lookAt(0, 0.02, 0);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#77736a", 1.5));
+  const key = new THREE.DirectionalLight("#fff4e6", 1.9);
+  key.position.set(2.5, 3.5, 4);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight("#dfe8ff", 1.4);
+  rim.position.set(-3.5, 2, -3);
+  scene.add(rim);
+  return { scene, camera };
+}
+
+export function disposeGroup(group: THREE.Object3D) {
+  group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+}
