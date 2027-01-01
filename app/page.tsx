@@ -1,3 +1,6 @@
+"use client";
+import { useState } from "react";
+
 const products = [
   { name: "CAIRO OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 690", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
   { name: "ESSENTIAL COTTON TEE", category: "T-SHIRTS", price: "EGP 590", tag: "EVERYDAY", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" },
@@ -38,17 +41,20 @@ const groups = [
   { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
 ];
 
-function ProductCard({ p, index }: { p: (typeof products)[number]; index: number }) {
+function ProductCard({ p, index, onSelect }: { p: (typeof products)[number]; index: number; onSelect: (p: (typeof products)[number]) => void }) {
   return (
     <article className="product">
       <div className="product-art"><img src={p.image} alt={p.name} /><span>{p.tag}</span><div className="product-number">M / {String(index + 1).padStart(2, "0")}</div></div>
       <div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><strong>{p.price}</strong></div>
-      <a className="product-link" href={`https://wa.me/201097118642?text=${encodeURIComponent("Hello MAMLA, I'm interested in " + p.name)}`} target="_blank" rel="noreferrer">ASK ABOUT THIS PIECE ↗</a>
+      <button className="product-link" type="button" onClick={() => onSelect(p)}>VIEW DETAILS + CHOOSE SIZE ↗</button>
     </article>
   );
 }
 
 export default function Home() {
+  const [selected, setSelected] = useState<(typeof products)[number] | null>(null);
+  const [size, setSize] = useState("M");
+  const [color, setColor] = useState("Black");
   const channel = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL;
   return (
     <main>
@@ -82,9 +88,9 @@ export default function Home() {
       </section>
 
       <section className="collection wrap" id="new-in">
-        <div className="section-head"><div><p className="eyebrow">THE LATEST ROTATION</p><h2>NEW IN / ALL COLLECTION</h2></div><span>18 PIECES</span></div>
-        <div className="new-in-grid">{products.slice(0, 4).map((p, i) => <ProductCard p={p} index={i} key={p.name} />)}</div>
-        <div className="all-groups">{groups.map((g) => <section className="product-group" id={g.id} key={g.id}><div className="group-head"><div><p className="eyebrow">{g.subtitle}</p><h2>{g.title}</h2></div><a href="#contact">NEED HELP? ↗</a></div><div className="products">{g.items.map(p => <ProductCard p={p} index={products.indexOf(p)} key={p.name} />)}</div></section>)}</div>
+        <div className="section-head"><div><p className="eyebrow">THE LATEST ROTATION</p><h2>NEW IN / ALL COLLECTION</h2></div><span>{products.length} PIECES</span></div>
+        <div className="new-in-grid">{products.slice(0, 4).map((p, i) => <ProductCard p={p} index={i} key={p.name} onSelect={(item) => { setSelected(item); setSize("M"); setColor("Black"); }} />)}</div>
+        <div className="all-groups">{groups.map((g) => <section className="product-group" id={g.id} key={g.id}><div className="group-head"><div><p className="eyebrow">{g.subtitle}</p><h2>{g.title}</h2></div><a href="#contact">NEED HELP? ↗</a></div><div className="products">{g.items.map(p => <ProductCard p={p} index={products.indexOf(p)} key={p.name} onSelect={(item) => { setSelected(item); setSize("M"); setColor("Black"); }} />)}</div></section>)}</div>
         <p className="notice">PREVIEW STORE · Product photos, availability, and prices are examples for the website preview. Final products and prices will be confirmed before launch.</p>
       </section>
 
@@ -100,6 +106,7 @@ export default function Home() {
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
 
+      {selected && <div className="product-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><img src={selected.image} alt={selected.name} /><div className="modal-details"><p className="eyebrow">MAMLA / PRODUCT DETAILS</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-label">CHOOSE SIZE</p><div className="choice-row">{["S","M","L","XL","XXL"].map(v => <button type="button" className={size===v?"choice active":"choice"} onClick={() => setSize(v)} key={v}>{v}</button>)}</div><p className="modal-label">CHOOSE COLOUR</p><div className="choice-row">{["Black","White","Grey","Beige","Navy"].map(v => <button type="button" className={color===v?"choice active":"choice"} onClick={() => setColor(v)} key={v}>{v}</button>)}</div><a className="modal-order" href={"https://wa.me/201097118642?text=" + encodeURIComponent("Hello MAMLA, I want to order " + selected.name + " — Size: " + size + " — Colour: " + color + " — Price: " + selected.price)} target="_blank" rel="noreferrer">ORDER ON WHATSAPP ↗</a><small>Prices and stock are illustrative until the final collection is confirmed.</small></div></section></div>}
       <a className="whatsapp-float" href="https://wa.me/201097118642?text=Hello%20MAMLA%2C%20I%27d%20like%20to%20ask%20about%20the%20collection." target="_blank" rel="noreferrer" aria-label="Chat with MAMLA on WhatsApp"><span className="whatsapp-dot">↗</span><span>CHAT WITH US</span></a>
     </main>
   );
