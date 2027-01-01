@@ -8,7 +8,7 @@ const products = [
   { name: "CARGO STREET PANTS", category: "PANTS", price: "EGP 1,290", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=1000&q=85" },
   { name: "RELAXED FIT TROUSERS", category: "PANTS", price: "EGP 1,190", tag: "EVERYDAY", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=85" },
   { name: "WIDE LEG DENIM", category: "PANTS", price: "EGP 1,450", tag: "POPULAR", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85" },
-  { name: "DAILY POLO SHIRT", category: "SHIRTS", price: "EGP 890", tag: "SMART CASUAL", image: "https://images.unsplash.com/photo-1625910513413-5fc3b5f3c2b6?auto=format&fit=crop&w=1000&q=85" },
+  { name: "DAILY POLO SHIRT", category: "SHIRTS", price: "EGP 890", tag: "SMART CASUAL", image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1000&q=85" },
   { name: "LINEN BLEND SHIRT", category: "SHIRTS", price: "EGP 1,090", tag: "SUMMER EDIT", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" },
   { name: "OVERSHIRT - SAND", category: "SHIRTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" },
   { name: "WEEKEND TRACK TOP", category: "SETS", price: "EGP 1,350", tag: "CO-ORD SET", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85" },
@@ -99,6 +99,8 @@ export default function Home() {
       <section className="contact wrap" id="contact"><div><p className="eyebrow">LET'S TALK</p><h2>LET'S FIND<br/><i>YOUR NEXT FIT.</i></h2></div><div className="contact-note"><p>Questions about a piece, sizes, or the upcoming collection? Talk to MAMLA.</p><a className="whatsapp-link" href="https://wa.me/201097118642" target="_blank" rel="noreferrer">WHATSAPP · +20 109 711 8642 ↗</a><span>CAIRO, EGYPT · EST. 2027</span></div></section>
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
+
+      <a className="whatsapp-float" href="https://wa.me/201097118642?text=Hello%20MAMLA%2C%20I%27d%20like%20to%20ask%20about%20the%20collection." target="_blank" rel="noreferrer" aria-label="Chat with MAMLA on WhatsApp"><span className="whatsapp-dot">↗</span><span>CHAT WITH US</span></a>
     </main>
   );
 }
