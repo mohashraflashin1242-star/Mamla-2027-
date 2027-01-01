@@ -1,8 +1,7 @@
 const products = [
   { name: "CAIRO OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 690", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
   { name: "ESSENTIAL COTTON TEE", category: "T-SHIRTS", price: "EGP 590", tag: "EVERYDAY", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" },
-  { name: "MAMLA GRAPHIC TEE", category: "T-SHIRTS", price: "EGP 750", tag: "NEW DROP", image: "https://images.unsplash.com/photo-158165-
-  096684-3b8c4c8c1f7a?auto=format&fit=crop&w=1000&q=85" },
+  { name: "MAMLA GRAPHIC TEE", category: "T-SHIRTS", price: "EGP 750", tag: "NEW DROP", image: "https://images.unsplash.com/photo-158165096684-3b8c4c8c1f7a?auto=format&fit=crop&w=1000&q=85" },
   { name: "HEAVYWEIGHT HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,490", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" },
   { name: "DAILY ZIP HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,590", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
   { name: "RELAXED CREWNECK", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,250", tag: "ESSENTIAL", image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=85" },
