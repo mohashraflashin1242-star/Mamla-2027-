@@ -20,6 +20,10 @@ const products = [
   { name: "DENIM JACKET", category: "JACKETS", price: "EGP 1,750", tag: "CLASSIC", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" },
   { name: "COTTON SHORTS", category: "SUMMER", price: "EGP 790", tag: "SUMMER EDIT", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=1000&q=85" },
   { name: "SUMMER CAMP SHIRT", category: "SUMMER", price: "EGP 990", tag: "JUST LANDED", image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1000&q=85" },
+  { name: "OVERSIZED PUFFER JACKET", category: "JACKETS", price: "EGP 2,450", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=1000&q=85" },
+  { name: "VINTAGE WASH HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,650", tag: "CAIRO STREET", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
+  { name: "WIDE LEG DENIM", category: "PANTS", price: "EGP 1,550", tag: "RELAXED FIT", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85" },
+  { name: "OVERSIZED ZIP JACKET", category: "JACKETS", price: "EGP 2,150", tag: "LIMITED EDITION", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=85" },
 ];
 
 const categories = [
