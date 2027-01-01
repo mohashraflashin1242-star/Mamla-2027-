@@ -123,3 +123,31 @@ body{background:linear-gradient(135deg,#eeece6 0%,#e9e6de 48%,#eeece6 100%);back
 .swatch-burgundy{background:#5a1c30}.swatch-red{background:#b5121f}.swatch-brown{background:#4b3022}.swatch-green{background:#1b4a3c}.swatch-blue{background:#8fb9e6}
 /* Phones: keep the person in view while picking a colour. */
 @media(max-width:760px){.product-modal .model-stage{position:sticky;top:0;z-index:1;min-height:340px;height:44vh}.modal-close{position:fixed;top:32px;right:32px;z-index:5}}
+
+/* Living backdrop: warm light fields and oversized lettering drifting behind the page. */
+main{position:relative;isolation:isolate}
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#f1eee7,#e4dfd4)}
+.backdrop i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
+.backdrop i:nth-of-type(1){left:-25vmax;top:-20vmax;background:radial-gradient(closest-side,#b9606e66,transparent);animation:blobA 16s ease-in-out infinite alternate}
+.backdrop i:nth-of-type(2){right:-30vmax;top:10vh;background:radial-gradient(closest-side,#7f9cc766,transparent);animation:blobB 20s ease-in-out infinite alternate}
+.backdrop i:nth-of-type(3){left:10vw;bottom:-40vmax;background:radial-gradient(closest-side,#c9a26b73,transparent);animation:blobC 18s ease-in-out infinite alternate}
+.backdrop b{position:absolute;left:0;white-space:nowrap;font:800 22vh/1 Manrope,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #17171517;animation:slide 60s linear infinite}
+.backdrop b:nth-of-type(1){top:18vh}
+.backdrop b:nth-of-type(2){top:62vh;animation-direction:reverse;animation-duration:75s}
+@keyframes blobA{to{transform:translate(30vw,28vh) scale(1.2)}}
+@keyframes blobB{to{transform:translate(-35vw,20vh) scale(.85)}}
+@keyframes blobC{to{transform:translate(25vw,-35vh) scale(1.15)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{overflow:hidden;background:#171715;color:#f0eee8;padding:15px 0}
+.ticker>div{display:flex;width:max-content;animation:slide 24s linear infinite}
+.ticker p{display:flex;margin:0;min-width:100vw;justify-content:space-around}
+.ticker span{font:800 13px Manrope,sans-serif;letter-spacing:.2em;padding:0 28px;white-space:nowrap}
+.ticker span:after{content:"✦";margin-left:56px;color:#c9a26b}
+.product-art{box-shadow:0 0 0 #0000;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.product:hover .product-art{transform:translateY(-8px);box-shadow:0 22px 40px #0003}
+.product-art img[src^="/products/"]{animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.backdrop i,.backdrop b,.ticker>div,.product-art img{animation:none!important}.product:hover .product-art{transform:none}}
+/* Renders show the whole person, below the card badges. */
+.product-art:has(img[src^="/products/"]){background:#d5d1c8}
+.product-art img[src^="/products/"]{object-fit:contain;object-position:center bottom;transform-origin:center bottom}

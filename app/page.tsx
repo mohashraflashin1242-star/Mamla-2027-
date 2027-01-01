@@ -139,6 +139,7 @@ export default function Home() {
   const channel = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL;
   return (
     <main>
+      <div className="backdrop" aria-hidden="true"><i /><i /><i /><b>MAMLA 2027 · MAMLA 2027 · </b><b>FREE YOUR STYLE · FREE YOUR STYLE · </b></div>
       <div className="announcement">MAMLA 2027 — FREE YOUR STYLE · CAIRO, EGYPT</div>
       <header className="nav wrap">
         <a className="logo" href="#">MAMLA<span>®</span></a>
@@ -156,6 +157,8 @@ export default function Home() {
         </div>
         <div className="hero-index">MAMLA · EGYPT</div>
       </section>
+
+      <div className="ticker" aria-hidden="true"><div><p><span>NEW DROP</span><span>HOODIES</span><span>JACKETS</span><span>CAIRO STREETWEAR</span><span>MAMLA 2027</span></p><p><span>NEW DROP</span><span>HOODIES</span><span>JACKETS</span><span>CAIRO STREETWEAR</span><span>MAMLA 2027</span></p></div></div>
 
       <section className="featured-drop wrap" id="featured-drop">
         <div className="featured-model">
