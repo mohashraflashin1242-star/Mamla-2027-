@@ -1,63 +1,103 @@
 const products = [
-  { name: "CORE OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 790", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
-  { name: "SIGNATURE HEAVY HOODIE", category: "HOODIES", price: "EGP 1,590", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" },
-  { name: "RELAXED FIT TROUSERS", category: "PANTS", price: "EGP 1,190", tag: "2027 EDITION", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=85" },
-  { name: "EVERYDAY ZIP HOODIE", category: "HOODIES", price: "EGP 1,690", tag: "COMING SOON", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
-  { name: "MAMLA STUDIO TEE", category: "T-SHIRTS", price: "EGP 850", tag: "ESSENTIAL", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" },
-  { name: "WIDE LEG DAILY PANTS", category: "PANTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" },
+  { name: "CAIRO OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 690", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
+  { name: "ESSENTIAL COTTON TEE", category: "T-SHIRTS", price: "EGP 590", tag: "EVERYDAY", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" },
+  { name: "MAMLA GRAPHIC TEE", category: "T-SHIRTS", price: "EGP 750", tag: "NEW DROP", image: "https://images.unsplash.com/photo-158165-
+  096684-3b8c4c8c1f7a?auto=format&fit=crop&w=1000&q=85" },
+  { name: "HEAVYWEIGHT HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,490", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85" },
+  { name: "DAILY ZIP HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,590", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85" },
+  { name: "RELAXED CREWNECK", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,250", tag: "ESSENTIAL", image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1000&q=85" },
+  { name: "CARGO STREET PANTS", category: "PANTS", price: "EGP 1,290", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=1000&q=85" },
+  { name: "RELAXED FIT TROUSERS", category: "PANTS", price: "EGP 1,190", tag: "EVERYDAY", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=85" },
+  { name: "WIDE LEG DENIM", category: "PANTS", price: "EGP 1,450", tag: "POPULAR", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85" },
+  { name: "DAILY POLO SHIRT", category: "SHIRTS", price: "EGP 890", tag: "SMART CASUAL", image: "https://images.unsplash.com/photo-1625910513413-5fc3b5f3c2b6?auto=format&fit=crop&w=1000&q=85" },
+  { name: "LINEN BLEND SHIRT", category: "SHIRTS", price: "EGP 1,090", tag: "SUMMER EDIT", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" },
+  { name: "OVERSHIRT - SAND", category: "SHIRTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-160 jacket?auto=format&fit=crop&w=1000&q=85" },
+  { name: "WEEKEND TRACK TOP", category: "SETS", price: "EGP 1,350", tag: "CO-ORD SET", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85" },
+  { name: "EVERYDAY JOGGERS", category: "SETS", price: "EGP 990", tag: "MATCH IT", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=1000&q=85" },
+  { name: "LIGHTWEIGHT BOMBER", category: "JACKETS", price: "EGP 1,890", tag: "LIMITED", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=85" },
+  { name: "DENIM JACKET", category: "JACKETS", price: "EGP 1,750", tag: "CLASSIC", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" },
+  { name: "COTTON SHORTS", category: "SUMMER", price: "EGP 790", tag: "SUMMER EDIT", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=1000&q=85" },
+  { name: "SUMMER CAMP SHIRT", category: "SUMMER", price: "EGP 990", tag: "JUST LANDED", image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1000&q=85" },
 ];
+
+const categories = [
+  { title: "T-SHIRTS", count: "03 STYLES", href: "#t-shirts", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
+  { title: "HOODIES", count: "03 STYLES", href: "#hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
+  { title: "PANTS", count: "03 STYLES", href: "#pants", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85" },
+  { title: "SHIRTS", count: "03 STYLES", href: "#shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" },
+  { title: "SETS", count: "02 STYLES", href: "#sets", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" },
+  { title: "JACKETS", count: "02 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
+];
+
+const groups = [
+  { id: "t-shirts", title: "T-SHIRTS", subtitle: "THE EVERYDAY ICON", items: products.slice(0, 3) },
+  { id: "hoodies", title: "HOODIES & SWEATSHIRTS", subtitle: "BUILT FOR THE LAYER", items: products.slice(3, 6) },
+  { id: "pants", title: "PANTS", subtitle: "YOUR DAILY ROTATION", items: products.slice(6, 9) },
+  { id: "shirts", title: "SHIRTS", subtitle: "FROM EASY TO ELEVATED", items: products.slice(9, 12) },
+  { id: "sets", title: "SETS & JOGGERS", subtitle: "THE MATCHING EDIT", items: products.slice(12, 14) },
+  { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: products.slice(14, 16) },
+  { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
+];
+
+function ProductCard({ p, index }: { p: (typeof products)[number]; index: number }) {
+  return (
+    <article className="product">
+      <div className="product-art"><img src={p.image} alt={p.name} /><span>{p.tag}</span><div className="product-number">M / {String(index + 1).padStart(2, "0")}</div></div>
+      <div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><strong>{p.price}</strong></div>
+      <a className="product-link" href={`https://wa.me/201097118642?text=${encodeURIComponent("Hello MAMLA, I'm interested in " + p.name)}`} target="_blank" rel="noreferrer">ASK ABOUT THIS PIECE ↗</a>
+    </article>
+  );
+}
 
 export default function Home() {
   const channel = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL;
   return (
     <main>
-      <div className="announcement">MAMLA 2027 — THE NEW STANDARD OF EVERYDAY</div>
+      <div className="announcement">MAMLA 2027 — FREE YOUR STYLE · CAIRO, EGYPT</div>
       <header className="nav wrap">
         <a className="logo" href="#">MAMLA<span>®</span></a>
-        <nav><a href="#collection">COLLECTION</a><a href="#story">OUR WORLD</a><a href="#films">FILMS</a><a href="#contact">CONTACT</a></nav>
-        <a className="bag" href="#collection">SHOP THE DROP <span>↗</span></a>
+        <nav><a href="#categories">CATEGORIES</a><a href="#new-in">NEW IN</a><a href="#story">OUR STORY</a><a href="#films">CAMPAIGNS</a><a href="#contact">CONTACT</a></nav>
+        <a className="bag" href="#new-in">SHOP COLLECTION <span>↗</span></a>
       </header>
 
       <section className="hero">
         <div className="hero-shade" />
         <div className="hero-copy wrap">
-          <p className="eyebrow">CHAPTER 001 / 2027</p>
-          <h1>DEFINE<br/><i>YOUR ERA.</i></h1>
-          <p className="hero-sub">A new perspective on everyday uniform.<br/>Made to move. Designed to stay.</p>
-          <a className="button light" href="#collection">DISCOVER THE COLLECTION <span>↗</span></a>
+          <p className="eyebrow">CAIRO STREET CULTURE / 2027</p>
+          <h1>MADE FOR<br/><i>YOUR EVERYDAY.</i></h1>
+          <p className="hero-sub">Easy essentials. Confident fits. A little Cairo in every detail.<br/>Find your next everyday uniform.</p>
+          <a className="button light" href="#new-in">SHOP THE COLLECTION <span>↗</span></a>
         </div>
-        <div className="hero-index">CAIRO · EST. 2027</div>
+        <div className="hero-index">MAMLA · EGYPT</div>
       </section>
 
       <section className="intro wrap" id="story">
-        <p className="eyebrow">NOT JUST WHAT YOU WEAR</p>
-        <h2>Less noise.<br/><span>More identity.</span></h2>
-        <p className="intro-note">MAMLA is a contemporary clothing label built around confident simplicity, thoughtful details, and the freedom to define your own uniform.</p>
+        <p className="eyebrow">OUR POINT OF VIEW</p>
+        <h2>LOCAL roots.<br/><span>Global attitude.</span></h2>
+        <p className="intro-note">MAMLA is inspired by everyday life in Egypt — from the city streets to slow weekends. Modern cuts, wearable colours, and pieces made to become part of your rotation.</p>
       </section>
 
-      <section className="collection wrap" id="collection">
-        <div className="section-head"><div><p className="eyebrow">THE FIRST RELEASE</p><h2>THE COLLECTION</h2></div><span>01 — 06</span></div>
-        <div className="category-links"><a href="#hoodies">HOODIES</a><a href="#tees">T-SHIRTS</a><a href="#pants">PANTS</a></div>
-        <div className="products">
-          {products.map((p, i) => <article className="product" key={p.name} id={i === 0 ? "tees" : i === 1 || i === 3 ? "hoodies" : i === 2 ? "pants" : undefined}>
-            <div className="product-art"><img src={p.image} alt={p.name} /><span>{p.tag}</span><div className="product-number">M / 0{i + 1}</div></div>
-            <div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><strong>{p.price}</strong></div>
-            <a className="product-link" href="#contact">ENQUIRE ABOUT THIS PIECE ↗</a>
-          </article>)}
-        </div>
-        <p className="notice">DEMO COLLECTION · Sample styles, photos, and prices for preview only. Actual stock and prices will be confirmed before launch.</p>
+      <section className="category-section wrap" id="categories">
+        <div className="section-head"><div><p className="eyebrow">FIND YOUR FIT</p><h2>SHOP BY CATEGORY</h2></div><span>06 CATEGORIES</span></div>
+        <div className="category-grid">{categories.map(c => <a className="category-card" href={c.href} key={c.title}><img src={c.image} alt="" /><span className="category-overlay" /><div><small>{c.count}</small><h3>{c.title}</h3><b>EXPLORE ↗</b></div></a>)}</div>
       </section>
 
-      <section className="film" id="films">
-        <div className="wrap film-inner"><div><p className="eyebrow">MAMLA MOTION PICTURES</p><h2>THE BRAND,<br/><i>IN MOTION.</i></h2><p>Campaign films, collections, and stories from our world.</p></div>
-          <a className="button outline" href={channel || "https://www.youtube.com"} target="_blank" rel="noreferrer">WATCH ON YOUTUBE ↗</a>
-        </div>
+      <section className="collection wrap" id="new-in">
+        <div className="section-head"><div><p className="eyebrow">THE LATEST ROTATION</p><h2>NEW IN / ALL COLLECTION</h2></div><span>18 PIECES</span></div>
+        <div className="new-in-grid">{products.slice(0, 4).map((p, i) => <ProductCard p={p} index={i} key={p.name} />)}</div>
+        <div className="all-groups">{groups.map((g) => <section className="product-group" id={g.id} key={g.id}><div className="group-head"><div><p className="eyebrow">{g.subtitle}</p><h2>{g.title}</h2></div><a href="#contact">NEED HELP? ↗</a></div><div className="products">{g.items.map(p => <ProductCard p={p} index={products.indexOf(p)} key={p.name} />)}</div></section>)}</div>
+        <p className="notice">PREVIEW STORE · Product photos, availability, and prices are examples for the website preview. Final products and prices will be confirmed before launch.</p>
       </section>
 
-      <section className="contact wrap" id="contact">
-        <div><p className="eyebrow">LET'S TALK</p><h2>YOUR NEXT<br/><i>EVERYDAY PIECE.</i></h2></div>
-        <div className="contact-note"><p>For product questions and orders, get in touch with MAMLA.</p><a className="whatsapp-link" href="https://wa.me/201097118642" target="_blank" rel="noreferrer">WHATSAPP · +20 109 711 8642 ↗</a><span>CAIRO, EGYPT · EST. 2027</span></div>
-      </section>
+      <section className="campaign"><div className="campaign-copy wrap"><p className="eyebrow">THE MAMLA UNIFORM</p><h2>YOUR CITY.<br/><i>YOUR PACE.</i></h2><p>Pieces that move with you, from the first coffee to the last plan.</p><a className="button light" href="#categories">EXPLORE THE EDIT ↗</a></div></section>
+
+      <section className="benefits wrap"><div><span>01</span><h3>EVERYDAY COMFORT</h3><p>Relaxed fits and easy-to-style essentials.</p></div><div><span>02</span><h3>MADE TO MIX</h3><p>Build more outfits from fewer favourite pieces.</p></div><div><span>03</span><h3>HERE IN EGYPT</h3><p>A local brand concept with Cairo energy.</p></div></section>
+
+      <section className="film" id="films"><div className="wrap film-inner"><div><p className="eyebrow">MAMLA MOTION PICTURES</p><h2>THE BRAND,<br/><i>IN MOTION.</i></h2><p>Campaign films, collection previews, and stories from our world.</p></div><a className="button outline" href={channel || "https://www.youtube.com"} target="_blank" rel="noreferrer">WATCH ON YOUTUBE ↗</a></div></section>
+
+      <section className="faq wrap"><p className="eyebrow">GOOD TO KNOW</p><h2>THE QUICK DETAILS.</h2><div className="faq-grid"><div><h3>HOW DO I ORDER?</h3><p>Message us on WhatsApp with the product name and your preferred size. We’ll confirm availability and details.</p></div><div><h3>ARE THESE FINAL PRODUCTS?</h3><p>This is a preview catalogue. Product photos, prices, sizes, and stock will be updated with the final collection.</p></div><div><h3>DO YOU HAVE SIZE HELP?</h3><p>Contact us and we’ll help you choose a suitable size once the final size chart is added.</p></div><div><h3>WHERE ARE YOU BASED?</h3><p>MAMLA is a Cairo-based brand concept. Delivery information will be announced at launch.</p></div></div></section>
+
+      <section className="contact wrap" id="contact"><div><p className="eyebrow">LET'S TALK</p><h2>LET'S FIND<br/><i>YOUR NEXT FIT.</i></h2></div><div className="contact-note"><p>Questions about a piece, sizes, or the upcoming collection? Talk to MAMLA.</p><a className="whatsapp-link" href="https://wa.me/201097118642" target="_blank" rel="noreferrer">WHATSAPP · +20 109 711 8642 ↗</a><span>CAIRO, EGYPT · EST. 2027</span></div></section>
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
     </main>
