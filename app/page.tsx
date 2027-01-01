@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const products = [
   { name: "CAIRO OVERSIZED TEE", category: "T-SHIRTS", price: "EGP 690", tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85" },
@@ -57,6 +57,24 @@ function ProductCard({ p, index, onSelect }: { p: (typeof products)[number]; ind
 
 export default function Home() {
   const [selected, setSelected] = useState<(typeof products)[number] | null>(null);
+  useEffect(() => {
+    const targets = document.querySelectorAll(".intro, .category-section, .collection, .campaign, .benefits, .film, .faq, .contact, .category-card, .product, .product-group");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+    targets.forEach((target) => { target.classList.add("scroll-reveal"); observer.observe(target); });
+    return () => observer.disconnect();
+  }, []);
   const [size, setSize] = useState("M");
   const [color, setColor] = useState("Black");
   const channel = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_URL;
@@ -110,7 +128,7 @@ export default function Home() {
 
       <footer className="footer wrap"><a className="logo" href="#">MAMLA<span>®</span></a><p>DEFINE YOUR ERA. © 2027 MAMLA</p><a href="#contact">CONTACT ↗</a></footer>
 
-      {selected && <div className="product-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><div className={"model-stage tone-" + color.toLowerCase()}><img src={selected.image} alt={selected.name + " product preview"} /><span className="model-stage-label">MAMLA / PRODUCT PREVIEW</span><span className="model-stage-color">{color.toUpperCase()} EDITION</span><span className="model-stage-note">COLOR PREVIEW</span></div><div className="modal-details"><p className="eyebrow">MAMLA / PRODUCT DETAILS</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-label">CHOOSE SIZE</p><div className="choice-row">{["S","M","L","XL","XXL"].map(v => <button type="button" className={size===v?"choice active":"choice"} onClick={() => setSize(v)} key={v}>{v}</button>)}</div><p className="modal-label">CHOOSE COLOUR</p><div className="choice-row">{["Black","White","Grey","Beige","Navy"].map(v => <button type="button" className={color===v?"choice active":"choice"} aria-pressed={color===v} onClick={() => setColor(v)} key={v}><span className={"color-swatch swatch-" + v.toLowerCase()} />{v}</button>)}</div><a className="modal-order" href={"https://wa.me/201097118642?text=" + encodeURIComponent("Hello MAMLA, I want to order " + selected.name + " — Size: " + size + " — Colour: " + color + " — Price: " + selected.price)} target="_blank" rel="noreferrer">ORDER ON WHATSAPP ↗</a><small>Prices and stock are illustrative until the final collection is confirmed.</small></div></section></div>}
+      {selected && <div className="product-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><div className={"model-stage tone-" + color.toLowerCase()}><img src={selected.image} alt={selected.name + " product preview"} /><span className="model-stage-label">MAMLA / PRODUCT PREVIEW</span><span className="model-stage-color">{color.toUpperCase()} EDITION</span><span className="model-stage-note">PRODUCT IMAGE</span></div><div className="modal-details"><p className="eyebrow">MAMLA / PRODUCT DETAILS</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-label">CHOOSE SIZE</p><div className="choice-row">{["S","M","L","XL","XXL"].map(v => <button type="button" className={size===v?"choice active":"choice"} onClick={() => setSize(v)} key={v}>{v}</button>)}</div><p className="modal-label">CHOOSE COLOUR</p><div className="choice-row">{["Black","White","Grey","Beige","Navy"].map(v => <button type="button" className={color===v?"choice active":"choice"} aria-pressed={color===v} onClick={() => setColor(v)} key={v}><span className={"color-swatch swatch-" + v.toLowerCase()} />{v}</button>)}</div><a className="modal-order" href={"https://wa.me/201097118642?text=" + encodeURIComponent("Hello MAMLA, I want to order " + selected.name + " — Size: " + size + " — Colour: " + color + " — Price: " + selected.price)} target="_blank" rel="noreferrer">ORDER ON WHATSAPP ↗</a><small>Prices and stock are illustrative until the final collection is confirmed.</small></div></section></div>}
       <a className="whatsapp-float" href="https://wa.me/201097118642?text=Hello%20MAMLA%2C%20I%27d%20like%20to%20ask%20about%20the%20collection." target="_blank" rel="noreferrer" aria-label="Chat with MAMLA on WhatsApp"><span className="whatsapp-dot">↗</span><span>CHAT WITH US</span></a>
     </main>
   );
