@@ -34,6 +34,12 @@ const products = [
   { name: "CITY BOMBER JACKET", category: "JACKETS", price: "EGP 1,950", tag: "NEW DROP", image: "/products/city-bomber.webp", color: "Navy" },
   { name: "CLOUD PUFFER JACKET", category: "JACKETS", price: "EGP 2,490", tag: "WINTER EDIT", image: "/products/cloud-puffer.webp", color: "Black" },
   { name: "TRANSIT ZIP JACKET", category: "JACKETS", price: "EGP 2,050", tag: "NEW DROP", image: "/products/transit-jacket.webp", color: "Grey" },
+  { name: "BURGUNDY BOX CREWNECK", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,250", tag: "NEW DROP", image: "/products/burgundy-crew.webp", color: "Burgundy" },
+  { name: "COLLAR BUTTON SWEATSHIRT", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,350", tag: "NEW DROP", image: "/products/collar-sweat.webp", color: "Burgundy" },
+  { name: "SKY ZIP HOODIE", category: "HOODIES & SWEATSHIRTS", price: "EGP 1,690", tag: "NEW DROP", image: "/products/sky-zip-hoodie.webp", color: "Blue" },
+  { name: "CORD COLLAR JACKET", category: "JACKETS", price: "EGP 1,950", tag: "NEW DROP", image: "/products/cord-jacket.webp", color: "Beige" },
+  { name: "RAGLAN ZIP POLO", category: "SHIRTS", price: "EGP 890", tag: "NEW DROP", image: "/products/raglan-polo.webp", color: "Brown" },
+  { name: "BOX FIT COLOUR TEE", category: "T-SHIRTS", price: "EGP 650", tag: "NEW DROP", image: "/products/colour-tee.webp", color: "Green" },
 ];
 
 const kinds: Record<string, GarmentKind> = {
@@ -64,27 +70,33 @@ const kinds: Record<string, GarmentKind> = {
   "CITY BOMBER JACKET": "bomber",
   "CLOUD PUFFER JACKET": "puffer",
   "TRANSIT ZIP JACKET": "zip-jacket",
+  "BURGUNDY BOX CREWNECK": "crewneck",
+  "COLLAR BUTTON SWEATSHIRT": "collar-sweat",
+  "SKY ZIP HOODIE": "zip-hoodie",
+  "CORD COLLAR JACKET": "collar-jacket",
+  "RAGLAN ZIP POLO": "zip-polo",
+  "BOX FIT COLOUR TEE": "tee",
 };
 
 type Product = (typeof products)[number];
 const defaultColor = (p: Product): ColorName => ("color" in p ? (p.color as ColorName) : "Black");
 
 const categories = [
-  { title: "T-SHIRTS", count: "03 STYLES", href: "#t-shirts", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
-  { title: "HOODIES", count: "06 STYLES", href: "#hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
+  { title: "T-SHIRTS", count: "04 STYLES", href: "#t-shirts", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
+  { title: "HOODIES", count: "09 STYLES", href: "#hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
   { title: "PANTS", count: "03 STYLES", href: "#pants", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85" },
-  { title: "SHIRTS", count: "03 STYLES", href: "#shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" },
+  { title: "SHIRTS", count: "04 STYLES", href: "#shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" },
   { title: "SETS", count: "02 STYLES", href: "#sets", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" },
-  { title: "JACKETS", count: "07 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
+  { title: "JACKETS", count: "08 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
 ];
 
 const groups = [
-  { id: "t-shirts", title: "T-SHIRTS", subtitle: "THE EVERYDAY ICON", items: products.slice(0, 3) },
-  { id: "hoodies", title: "HOODIES & SWEATSHIRTS", subtitle: "BUILT FOR THE LAYER", items: [...products.slice(3, 6), ...products.slice(22, 25)] },
+  { id: "t-shirts", title: "T-SHIRTS", subtitle: "THE EVERYDAY ICON", items: [...products.slice(0, 3), products[33]] },
+  { id: "hoodies", title: "HOODIES & SWEATSHIRTS", subtitle: "BUILT FOR THE LAYER", items: [...products.slice(3, 6), ...products.slice(22, 25), ...products.slice(28, 31)] },
   { id: "pants", title: "PANTS", subtitle: "YOUR DAILY ROTATION", items: products.slice(6, 9) },
-  { id: "shirts", title: "SHIRTS", subtitle: "FROM EASY TO ELEVATED", items: products.slice(9, 12) },
+  { id: "shirts", title: "SHIRTS", subtitle: "FROM EASY TO ELEVATED", items: [...products.slice(9, 12), products[32]] },
   { id: "sets", title: "SETS & JOGGERS", subtitle: "THE MATCHING EDIT", items: products.slice(12, 14) },
-  { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: [...products.slice(14, 16), ...products.slice(25, 28)] },
+  { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: [...products.slice(14, 16), ...products.slice(25, 28), products[31]] },
   { id: "streetwear", title: "CAIRO STREETWEAR", subtitle: "OVERSIZED / WIDE FIT / EVERYDAY", items: products.slice(18, 22) },
   { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
 ];

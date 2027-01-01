@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { buildGarment, createMaterials, createStudio, disposeGroup, type GarmentKind } from "@/lib/garment";
+import { buildGarment, createMaterials, createStudio, disposeGroup, CAMERA_DISTANCE, type GarmentKind } from "@/lib/garment";
 
 type Props = { kind: GarmentKind; color: string; label: string; onUnsupported: () => void };
 
@@ -43,7 +43,7 @@ export default function ProductViewer({ kind, color, label, onUnsupported }: Pro
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       // Pull back on narrow stages so the sleeves are never cropped.
-      camera.position.z = 7 * Math.max(1, 0.82 / camera.aspect);
+      camera.position.z = CAMERA_DISTANCE * Math.max(1, 0.82 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize);
@@ -64,9 +64,12 @@ export default function ProductViewer({ kind, color, label, onUnsupported }: Pro
     el.addEventListener("pointercancel", up);
 
     const clock = new THREE.Clock();
+    let pose = 0.35;
     renderer.setAnimationLoop(() => {
       const dt = Math.min(clock.getDelta(), 0.05);
-      if (spinning.current && dragX === null) angle.current += dt * 0.7;
+      if (spinning.current && dragX === null) angle.current += dt * 0.55;
+      if (spinning.current) pose += dt;
+      model.userData.animate(pose);
       current.lerp(target.current, 1 - Math.exp(-dt * 12));
       materials.paint(current);
       model.rotation.y = angle.current;
@@ -95,7 +98,7 @@ export default function ProductViewer({ kind, color, label, onUnsupported }: Pro
       <div className="viewer-canvas" ref={host} role="img" aria-label={label} />
       <div className="viewer-controls">
         <button type="button" onClick={() => turn(-Math.PI / 4)} aria-label="Rotate left / لف شمال">←</button>
-        <button type="button" onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>{playing ? "PAUSE / وقّف" : "SPIN / لف"}</button>
+        <button type="button" onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>{playing ? "PAUSE / وقّف" : "PLAY / شغّل"}</button>
         <button type="button" onClick={() => turn(Math.PI / 4)} aria-label="Rotate right / لف يمين">→</button>
       </div>
     </>

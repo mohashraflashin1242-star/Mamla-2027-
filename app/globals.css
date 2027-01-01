@@ -120,3 +120,6 @@ body{background:linear-gradient(135deg,#eeece6 0%,#e9e6de 48%,#eeece6 100%);back
 
 /* Catalogue renders: keep the neck of the display form in frame on wide cards. */
 .product-art img[src^="/products/"]{object-position:center 25%}
+.swatch-burgundy{background:#5a1c30}.swatch-red{background:#b5121f}.swatch-brown{background:#4b3022}.swatch-green{background:#1b4a3c}.swatch-blue{background:#8fb9e6}
+/* Phones: keep the person in view while picking a colour. */
+@media(max-width:760px){.product-modal .model-stage{position:sticky;top:0;z-index:1;min-height:340px;height:44vh}.modal-close{position:fixed;top:32px;right:32px;z-index:5}}
