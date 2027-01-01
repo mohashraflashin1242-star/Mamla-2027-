@@ -32,7 +32,7 @@ const categories = [
   { title: "PANTS", count: "03 STYLES", href: "#pants", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85" },
   { title: "SHIRTS", count: "03 STYLES", href: "#shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85" },
   { title: "SETS", count: "02 STYLES", href: "#sets", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" },
-  { title: "JACKETS", count: "02 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
+  { title: "JACKETS", count: "04 STYLES", href: "#jackets", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" },
 ];
 
 const groups = [
@@ -42,6 +42,7 @@ const groups = [
   { id: "shirts", title: "SHIRTS", subtitle: "FROM EASY TO ELEVATED", items: products.slice(9, 12) },
   { id: "sets", title: "SETS & JOGGERS", subtitle: "THE MATCHING EDIT", items: products.slice(12, 14) },
   { id: "jackets", title: "JACKETS", subtitle: "THE FINAL LAYER", items: products.slice(14, 16) },
+  { id: "streetwear", title: "CAIRO STREETWEAR", subtitle: "OVERSIZED / WIDE FIT / EVERYDAY", items: products.slice(18, 22) },
   { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
 ];
 
