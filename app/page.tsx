@@ -11,7 +11,7 @@ const products = [
   { name: "WIDE LEG DENIM", category: "PANTS", price: "EGP 1,450", tag: "POPULAR", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85" },
   { name: "DAILY POLO SHIRT", category: "SHIRTS", price: "EGP 890", tag: "SMART CASUAL", image: "https://images.unsplash.com/photo-1625910513413-5fc3b5f3c2b6?auto=format&fit=crop&w=1000&q=85" },
   { name: "LINEN BLEND SHIRT", category: "SHIRTS", price: "EGP 1,090", tag: "SUMMER EDIT", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" },
-  { name: "OVERSHIRT - SAND", category: "SHIRTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-160 jacket?auto=format&fit=crop&w=1000&q=85" },
+  { name: "OVERSHIRT - SAND", category: "SHIRTS", price: "EGP 1,250", tag: "NEW DROP", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85" },
   { name: "WEEKEND TRACK TOP", category: "SETS", price: "EGP 1,350", tag: "CO-ORD SET", image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=85" },
   { name: "EVERYDAY JOGGERS", category: "SETS", price: "EGP 990", tag: "MATCH IT", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=1000&q=85" },
   { name: "LIGHTWEIGHT BOMBER", category: "JACKETS", price: "EGP 1,890", tag: "LIMITED", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=85" },
