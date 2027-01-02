@@ -183,3 +183,12 @@ main{position:relative;isolation:isolate}
   .hero-index{right:18px;bottom:20px;font-size:7px}
   .intro{padding:70px 0 58px;gap:14px}
 }
+
+/* Lookbook: real-people photos */
+.lookbook { padding-top: 60px; padding-bottom: 40px; }
+.lookbook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.lookbook-grid figure { margin: 0; position: relative; overflow: hidden; background: #dddcd8; aspect-ratio: 3 / 4; }
+.lookbook-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.lookbook-grid figure:hover img { transform: scale(1.05); }
+.lookbook-grid figcaption { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; padding: 6px 10px; background: #fff; color: #111; font-size: 11px; letter-spacing: .08em; }
+@media (max-width: 700px) { .lookbook-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }

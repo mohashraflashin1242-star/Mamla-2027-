@@ -101,6 +101,16 @@ const groups = [
   { id: "summer", title: "SUMMER EDIT", subtitle: "MADE FOR SUNNY DAYS", items: products.slice(16, 18) },
 ];
 
+// Free Unsplash photos of real people, used as preview imagery only.
+const lookbook = [
+  { id: "1564557287817-3785e38ec1f5", who: "MEN", label: "GREY HOODIE" },
+  { id: "1508216310976-c518daae0cdc", who: "WOMEN", label: "HOODIE" },
+  { id: "1578768079052-aa76e52ff62e", who: "MEN", label: "BROWN HOODIE" },
+  { id: "1556347961-f9521a88cb8a", who: "WOMEN", label: "BLUE HOODIE" },
+  { id: "1615397587950-3cbb55f95b77", who: "MEN", label: "WHITE HOODIE" },
+  { id: "1526476148966-98bd039463ea", who: "WOMEN", label: "WHITE HOODIE" },
+];
+
 function ProductCard({ p, index, onSelect }: { p: (typeof products)[number]; index: number; onSelect: (p: (typeof products)[number]) => void }) {
   return (
     <article className="product product-clickable" role="button" tabIndex={0} aria-label={"Open " + p.name + " / اضغط لعرض المنتج"} onClick={() => onSelect(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(p); } }}>
@@ -179,6 +189,15 @@ export default function Home() {
             </button>)}
           </div>
         </div>
+      </section>
+
+      <section className="lookbook wrap" id="lookbook">
+        <div className="section-head"><div><p className="eyebrow">ON REAL PEOPLE</p><h2>MEN &amp; WOMEN</h2></div><span>LOOKBOOK</span></div>
+        <div className="lookbook-grid">{lookbook.map((l) => <figure key={l.id}>
+          <img src={"https://images.unsplash.com/photo-" + l.id + "?auto=format&fit=crop&w=800&h=1067&q=85"} alt={l.who === "MEN" ? "Man wearing a " + l.label.toLowerCase() : "Woman wearing a " + l.label.toLowerCase()} loading="lazy" />
+          <figcaption><b>{l.who}</b><span>{l.label}</span></figcaption>
+        </figure>)}</div>
+        <p className="notice">Style inspiration photos from Unsplash. They do not show MAMLA products.</p>
       </section>
 
       <section className="intro wrap" id="story">
