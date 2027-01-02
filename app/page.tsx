@@ -150,12 +150,12 @@ export default function Home() {
       <section className="hero">
         <div className="hero-shade" />
         <div className="hero-copy wrap">
-          <p className="eyebrow">CAIRO STREET CULTURE / 2027</p>
-          <h1>MADE FOR<br/><i>YOUR EVERYDAY.</i></h1>
-          <p className="hero-sub">Easy essentials. Confident fits. A little Cairo in every detail.<br/>Find your next everyday uniform.</p>
-          <a className="button light" href="#new-in">SHOP THE COLLECTION <span>↗</span></a>
+          <p className="eyebrow">CAIRO · NEW SEASON 2027</p>
+          <h1>WEAR YOUR<br/><i>IDENTITY.</i></h1>
+          <a className="button light" href="#new-in">DISCOVER THE DROP <span>↗</span></a>
         </div>
-        <div className="hero-index">MAMLA · EGYPT</div>
+        <div className="hero-index">MAMLA® · CAIRO, EGYPT</div>
+        <div className="hero-caption">DESIGNED TO MOVE WITH YOU</div>
       </section>
 
       <div className="ticker" aria-hidden="true"><div><p><span>NEW DROP</span><span>HOODIES</span><span>JACKETS</span><span>CAIRO STREETWEAR</span><span>MAMLA 2027</span></p><p><span>NEW DROP</span><span>HOODIES</span><span>JACKETS</span><span>CAIRO STREETWEAR</span><span>MAMLA 2027</span></p></div></div>
@@ -182,9 +182,9 @@ export default function Home() {
       </section>
 
       <section className="intro wrap" id="story">
-        <p className="eyebrow">OUR POINT OF VIEW</p>
-        <h2>LOCAL roots.<br/><span>Global attitude.</span></h2>
-        <p className="intro-note">MAMLA is inspired by everyday life in Egypt — from the city streets to slow weekends. Modern cuts, wearable colours, and pieces made to become part of your rotation.</p>
+        <p className="eyebrow">ROOTED IN CAIRO</p>
+        <h2>LOCAL roots.<br/><span>GLOBAL attitude.</span></h2>
+        <p className="intro-note">Everyday pieces. A distinct point of view.</p>
       </section>
 
       <section className="category-section wrap" id="categories">

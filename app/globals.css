@@ -152,3 +152,34 @@ main{position:relative;isolation:isolate}
 .product-art:has(img[src^="/products/"]){background:#dddcd8}
 .product-art img[src^="/products/"]{object-fit:contain;object-position:center bottom;transform-origin:center bottom}
 .model-stage>img[src^="/products/"]{object-fit:contain;background:#dddcd8}
+
+
+/* MAMLA 2027 visual refinement: editorial hero, quieter copy, and slower ambient motion. */
+.hero{
+  background:
+    linear-gradient(90deg,rgba(10,10,10,.78) 0%,rgba(10,10,10,.36) 48%,rgba(10,10,10,.08) 100%),
+    url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2200&q=90') center 38%/cover no-repeat;
+}
+.hero:after{content:none}
+.hero-shade{background:linear-gradient(0deg,rgba(10,10,10,.24),transparent 52%);pointer-events:none}
+.hero h1{max-width:850px;text-shadow:0 8px 38px #0004}
+.hero-copy .eyebrow{color:#e3c99d}
+.hero-caption{position:absolute;left:32px;bottom:28px;font-size:8px;letter-spacing:.2em;color:#f0eee8aa}
+.hero-index{right:32px;bottom:28px}
+.intro{padding-top:95px;padding-bottom:80px}
+.intro-note{max-width:220px}
+.backdrop{background:linear-gradient(145deg,#f1eee7 0%,#e8e2d8 48%,#e4dfd4 100%)}
+.backdrop i{width:76vmax;height:76vmax;filter:blur(8px);opacity:.78}
+.backdrop i:nth-of-type(1){background:radial-gradient(closest-side,#b89a7b55,transparent);animation-duration:24s}
+.backdrop i:nth-of-type(2){background:radial-gradient(closest-side,#8d918e48,transparent);animation-duration:30s}
+.backdrop i:nth-of-type(3){background:radial-gradient(closest-side,#c9a26b55,transparent);animation-duration:27s}
+.backdrop b{-webkit-text-stroke:1px #1717150d;animation-duration:90s}
+.ticker>div{animation-duration:34s}
+@media(max-width:760px){
+  .hero{height:72svh;min-height:540px;background-position:62% center}
+  .hero-shade{background:linear-gradient(90deg,#0009 0%,#0004 70%,#0002),linear-gradient(0deg,#0005,transparent 60%)}
+  .hero h1{font-size:clamp(54px,14vw,82px);margin:22px 0}
+  .hero-caption{left:18px;bottom:20px;font-size:7px}
+  .hero-index{right:18px;bottom:20px;font-size:7px}
+  .intro{padding:70px 0 58px;gap:14px}
+}
