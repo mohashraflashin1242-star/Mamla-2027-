@@ -93,10 +93,15 @@ export function createMaterials(color: string) {
   const form = new THREE.MeshStandardMaterial({ color: "#b49a80", roughness: 0.75 });
   const base = new THREE.MeshStandardMaterial({ color: "#3a3936", roughness: 0.6 });
   const under = new THREE.MeshStandardMaterial({ color: "#55534e", roughness: 0.95 });
-  const skin = new THREE.MeshStandardMaterial({ color: "#b98566", roughness: 0.7 });
-  const hair = new THREE.MeshStandardMaterial({ color: "#241a15", roughness: 1 });
-  const jeans = new THREE.MeshStandardMaterial({ color: "#5d6f86", roughness: 0.95, side: THREE.DoubleSide });
+  const skin = new THREE.MeshStandardMaterial({ color: "#bd8460", roughness: 0.65 });
+  const hair = new THREE.MeshStandardMaterial({ color: "#1e1511", roughness: 0.85 });
+  const jeans = new THREE.MeshStandardMaterial({ color: "#46474a", roughness: 0.95, side: THREE.DoubleSide });
   const white = new THREE.MeshStandardMaterial({ color: "#eeece6", roughness: 0.85, side: THREE.DoubleSide });
+  const lip = new THREE.MeshStandardMaterial({ color: "#9e5a4c", roughness: 0.55 });
+  const iris = new THREE.MeshStandardMaterial({ color: "#3a2113", roughness: 0.3 });
+  const scalp = new THREE.MeshStandardMaterial({ color: "#bd8460", roughness: 0.65, vertexColors: true });
+  const shoes = new THREE.MeshStandardMaterial({ color: "#26272b", roughness: 0.8 });
+  const sole = new THREE.MeshStandardMaterial({ color: "#d9ccb2", roughness: 0.8 });
   const accent = new THREE.MeshStandardMaterial({ color: "#6b4a32", roughness: 1, side: THREE.DoubleSide });
   const cream = new THREE.MeshStandardMaterial({ color: "#e4dfd2", roughness: 0.95, side: THREE.DoubleSide });
 
@@ -108,7 +113,7 @@ export function createMaterials(color: string) {
     line.color.copy(target).lerp(new THREE.Color(dark ? "#ffffff" : "#000000"), 0.2);
   };
   paint(new THREE.Color(color));
-  return { cloth, trim, line, metal, form, base, under, skin, hair, jeans, white, accent, cream, paint };
+  return { cloth, trim, line, metal, form, base, under, skin, hair, jeans, white, accent, cream, lip, iris, scalp, shoes, sole, paint };
 }
 type Mats = ReturnType<typeof createMaterials>;
 
@@ -132,27 +137,80 @@ function egg(at: V, scale: V, material: THREE.Material) {
   return m;
 }
 
+/** Head modelled on the store owner's reference sheet: curly top, skin-fade sides, heavy brows. */
 function head(rig: Rig, m: Mats) {
   const h = rig.head.inner;
-  h.add(tube([[0, 1.15, 0], [0, 1.5, 0.01]], 0.125, m.skin));
-  h.add(egg([0, 1.68, 0.02], [0.22, 0.27, 0.23], m.skin));
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.52), m.hair);
-  cap.position.set(0, 1.72, 0);
-  cap.scale.set(0.245, 0.28, 0.26);
-  cap.rotation.x = -0.42;
-  h.add(cap);
-  for (const s of [-1, 1]) {
-    h.add(egg([s * 0.08, 1.7, 0.235], [0.022, 0.016, 0.012], m.hair));
-    h.add(tube([[s * 0.045, 1.755, 0.238], [s * 0.125, 1.76, 0.218]], 0.01, m.hair));
-    h.add(egg([s * 0.22, 1.67, 0], [0.03, 0.06, 0.045], m.skin));
+  h.add(tube([[0, 1.15, 0], [0, 1.52, 0.01]], 0.103, m.skin));
+
+  // Skull and jaw as one smooth surface, narrowing to the chin.
+  const face = new THREE.SphereGeometry(1, 128, 96);
+  const pos = face.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const jaw = y < 0 ? 1 - 0.34 * Math.pow(-y, 1.8) : 1;
+    pos.setX(i, pos.getX(i) * jaw);
+    if (y < 0 && pos.getZ(i) < 0) pos.setZ(i, pos.getZ(i) * (1 + 0.35 * y));
   }
-  h.add(egg([0, 1.645, 0.245], [0.028, 0.045, 0.03], m.skin));
-  h.add(tube([[-0.06, 1.565, 0.215], [0, 1.555, 0.232], [0.06, 1.565, 0.215]], 0.009, m.hair));
+  // Skin-fade painted straight onto the skull: [depth, lowest point with hair].
+  const hairline = [[-1, -0.5], [-0.45, -0.3], [-0.05, 0.05], [0.15, 0.2], [0.3, 0.14], [0.46, 0.42], [0.75, 0.62], [1, 0.68]];
+  const unit = (face.attributes.uv as THREE.BufferAttribute).count;
+  const colours = new Float32Array(unit * 3);
+  const skinTone = m.skin.color, hairTone = m.hair.color;
+  const source = new THREE.SphereGeometry(1, 128, 96).attributes.position;
+  for (let i = 0; i < unit; i++) {
+    const y = source.getY(i), z = source.getZ(i);
+    const k = Math.max(1, hairline.findIndex(([d]) => d >= z));
+    const low = THREE.MathUtils.mapLinear(z, hairline[k - 1][0], hairline[k][0], hairline[k - 1][1], hairline[k][1]);
+    const amount = THREE.MathUtils.smoothstep(y, low - 0.04, low + 0.03) * THREE.MathUtils.clamp(0.5 + (y - low) * 0.8, 0, 0.96);
+    colours.set([
+      THREE.MathUtils.lerp(1, hairTone.r / skinTone.r, amount),
+      THREE.MathUtils.lerp(1, hairTone.g / skinTone.g, amount),
+      THREE.MathUtils.lerp(1, hairTone.b / skinTone.b, amount),
+    ], i * 3);
+  }
+  face.setAttribute("color", new THREE.BufferAttribute(colours, 3));
+  face.computeVertexNormals();
+  const skull = new THREE.Mesh(face, m.scalp);
+  skull.position.set(0, 1.69, 0.015);
+  skull.scale.set(0.198, 0.272, 0.218);
+  h.add(skull);
+
+  // Curls piled on top, highest at the front. Seeded so every render matches.
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const curl = new THREE.TorusGeometry(0.027, 0.014, 8, 14);
+  for (let i = 0; i < 240; i++) {
+    const around = rnd() * Math.PI * 2;
+    const out = Math.sqrt(rnd());
+    const x = Math.cos(around) * out * 0.168;
+    const z = Math.sin(around) * out * 0.19 - 0.015;
+    const dome = Math.sqrt(Math.max(0, 1 - (x / 0.2) ** 2 - (z / 0.225) ** 2));
+    const lift = 0.018 + 0.05 * Math.max(0, z / 0.19) + rnd() * 0.035 * (1 - out * 0.5);
+    const y = 1.72 + 0.235 * dome + lift * dome;
+    if (z > 0.12 && y < 1.88) continue;
+    const c = new THREE.Mesh(curl.clone(), m.hair);
+    c.position.set(x, y, z);
+    c.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
+    h.add(c);
+  }
+  h.add(egg([0, 1.9, -0.02], [0.158, 0.075, 0.18], m.hair));
+
+  for (const s of [-1, 1]) {
+    h.add(egg([s * 0.074, 1.713, 0.212], [0.034, 0.0165, 0.012], m.white));
+    h.add(egg([s * 0.072, 1.713, 0.222], [0.0145, 0.0145, 0.006], m.iris));
+    h.add(tube([[s * 0.037, 1.726, 0.222], [s * 0.074, 1.735, 0.228], [s * 0.113, 1.724, 0.21]], 0.006, m.hair));
+    h.add(tube([[s * 0.028, 1.762, 0.228], [s * 0.078, 1.778, 0.226], [s * 0.132, 1.763, 0.192]], 0.0135, m.hair));
+    h.add(egg([s * 0.2, 1.68, -0.005], [0.024, 0.068, 0.045], m.skin));
+  }
+  h.add(tube([[0, 1.72, 0.222], [0, 1.65, 0.252], [0, 1.622, 0.262]], 0.017, m.skin));
+  h.add(egg([0, 1.62, 0.246], [0.036, 0.024, 0.026], m.skin));
+  h.add(tube([[-0.062, 1.562, 0.198], [-0.022, 1.552, 0.22], [0, 1.555, 0.221], [0.022, 1.552, 0.22], [0.062, 1.562, 0.198]], 0.008, m.lip));
+  h.add(egg([0, 1.538, 0.205], [0.042, 0.012, 0.016], m.lip));
 }
 
 function shoe(leg: Joint, s: number, y: number, m: Mats) {
-  leg.inner.add(egg([s * 0.29, y, 0.09], [0.15, 0.11, 0.27], m.white));
-  leg.inner.add(egg([s * 0.29, y - 0.07, 0.09], [0.16, 0.05, 0.28], m.base));
+  leg.inner.add(egg([s * 0.29, y, 0.08], [0.135, 0.105, 0.25], m.shoes));
+  leg.inner.add(egg([s * 0.29, y - 0.07, 0.08], [0.147, 0.052, 0.265], m.sole));
 }
 
 function person(g: THREE.Group, m: Mats, lower: boolean): Rig {
@@ -386,6 +444,8 @@ export function buildGarment(kind: GarmentKind, m: Mats) {
   if (lower) lowerBody(group, m, kind, rig);
   else upperBody(group, m, kind, rig);
   const animate = motion(group, rig, lower);
+  group.scale.set(0.87, 1, 0.88);
+  rig.head.pivot.scale.set(1.08, 1, 1.08);
   animate(0.35);
   group.userData.animate = animate;
   return group;
